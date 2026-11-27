@@ -1,0 +1,189 @@
+:root {
+  --ink: #1d2733;
+  --muted: #5b6675;
+  --line: #d7dce3;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --blue: #0b5cad;
+  --blue-dark: #084a8c;
+  --teal: #0e7a6d;
+  --red: #c0392b;
+  --amber: #b7791f;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a { color: var(--blue); }
+
+.topbar {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 14px 20px;
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.2px; }
+.brand small { font-weight: 400; font-size: 0.85rem; opacity: 0.85; }
+.topbar .tagline { font-size: 0.85rem; opacity: 0.85; }
+
+nav.mainnav {
+  background: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav.mainnav .nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 12px;
+}
+nav.mainnav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+}
+nav.mainnav a:hover { background: rgba(255, 255, 255, 0.12); }
+nav.mainnav a.active { border-bottom-color: #ffd23f; font-weight: 700; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+h1 { font-size: 1.6rem; margin: 6px 0 4px; }
+h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 16px; max-width: 72ch; }
+.source-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); }
+.kpi .kpi-label { font-size: 0.85rem; font-weight: 600; margin-top: 2px; }
+.kpi .kpi-meta { font-size: 0.78rem; color: var(--muted); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.card h2, .card h3 { margin-top: 0; }
+
+canvas.chart { width: 100%; display: block; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.data th, table.data td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+table.data th {
+  background: #eef2f6;
+}
+table.data th button {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  color: var(--ink);
+}
+table.data th button:hover { color: var(--blue); }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:hover td { background: #f7fafc; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+.toolbar input[type="search"], .toolbar select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  min-width: 200px;
+}
+.toolbar label { font-size: 0.9rem; font-weight: 600; }
+.count-note { font-size: 0.85rem; color: var(--muted); }
+
+.compare-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .compare-box { grid-template-columns: 1fr; }
+}
+.compare-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: #fbfcfe;
+}
+.compare-card .big { font-size: 1.6rem; font-weight: 800; color: var(--blue-dark); }
+.compare-card dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.92rem; }
+.compare-card dt { font-weight: 600; color: var(--muted); }
+.compare-card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { font-weight: 700; margin-top: 10px; }
+
+.fact-list { margin: 8px 0; padding-left: 20px; }
+.fact-list li { margin: 6px 0; }
+
+footer.site {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+footer.site ul { padding-left: 20px; }
